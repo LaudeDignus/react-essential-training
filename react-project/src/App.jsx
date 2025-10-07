@@ -9,12 +9,16 @@ function Header({name, year}){
 
 const itemLanguages = ["JavaScript", "Python", "Go"];
 
+const itemLanguagesObject = itemLanguages.map((item,i)=>{ return {id:i,name:item}})
+
+console.log(itemLanguagesObject);
+
 function ListItem({items}){
   return (
     <>
       <h2>Programming Languages</h2>
       <ul>
-        {items.map((item)=> <li style={{listStyleType:"none"}}>{item}</li>)}
+        {items.map((item)=> <li key={item.id} style={{listStyleType:"none"}}>{item.name}</li>)}
       </ul>
     </>
     )
@@ -27,7 +31,7 @@ function App() {
     <div>
       <Header name="Ahmed" year={new Date().getFullYear()} />
       <h1>Hello {language} with {framework} !!</h1>
-      <ListItem items={itemLanguages} />
+      <ListItem items={itemLanguagesObject} />
     </div>
   );
 }
