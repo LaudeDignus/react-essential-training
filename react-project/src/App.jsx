@@ -1,7 +1,9 @@
 import "./App.css";
 
 function App() {
-  return <h1>Hello World!!</h1>;
+  const language = "JavaScript";
+  const framework = "React";
+  return <h1>Hello {language} with {framework} !!</h1>;
 }
 
 export default App;
