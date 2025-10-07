@@ -7,6 +7,19 @@ function Header({name, year}){
   </header>);
 }
 
+const itemLanguages = ["JavaScript", "Python", "Go"];
+
+function ListItem({items}){
+  return (
+    <>
+      <h2>Programming Languages</h2>
+      <ul>
+        {items.map((item)=> <li style={{listStyleType:"none"}}>{item}</li>)}
+      </ul>
+    </>
+    )
+}
+
 function App() {
   const language = "React";
   const framework = "Vite";
@@ -14,6 +27,7 @@ function App() {
     <div>
       <Header name="Ahmed" year={new Date().getFullYear()} />
       <h1>Hello {language} with {framework} !!</h1>
+      <ListItem items={itemLanguages} />
     </div>
   );
 }
