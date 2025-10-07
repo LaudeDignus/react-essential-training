@@ -14,9 +14,11 @@ const itemLanguagesObject = itemLanguages.map((item,i)=>{ return {id:i,name:item
 
 console.log(itemLanguagesObject);
 
-function ListItem({items}){
+function Main({items}){
   return (
     <main>
+      <img src={svgIcon} alt="React Logo" height={90}/>
+      <h2>Hello {language} with {framework} !!</h2>
       <h2>Programming Languages</h2>
       <ul>
         {items.map((item)=> <li key={item.id} style={{listStyleType:"none"}}>{item.name}</li>)}
@@ -29,12 +31,10 @@ function App() {
   const language = "React";
   const framework = "Vite";
   return (
-    <div>
+    <>
       <Header name="Ahmed" year={new Date().getFullYear()} />
-      <img src={svgIcon} alt="React Logo" height={90}/>
-      <h1>Hello {language} with {framework} !!</h1>
-      <ListItem items={itemLanguagesObject} />
-    </div>
+      <Main items={itemLanguagesObject} />
+    </>
   );
 }
 
