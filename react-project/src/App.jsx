@@ -1,9 +1,9 @@
 import "./App.css";
 
-function Header(props){
+function Header({name, year}){
   return (<header>
     <h1>Welcome to my App</h1>
-    <p>Created by {props.name} in {props.year}</p>
+    <p>Created by {name} in {year}</p>
   </header>);
 }
 
