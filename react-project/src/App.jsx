@@ -17,13 +17,13 @@ const itemLanguagesObject = itemLanguages.map((item,i)=>{ return {id:i,name:item
 console.log(itemLanguagesObject);
 
 function Main({items}){
-  const [state,setState] = useState("In progress");
+  const [state,setState] = useState(true);
   return (
     <main>
       <img src={svgIcon} alt="React Logo" height={90}/>
       <h2>Hello {language} with {framework} !!</h2>
-      <h2>Programming Languages {state}</h2>
-      <button onClick={()=> setState("Completed")}>Complete</button>
+      <h2>Programming Languages {state ? "In Progress" : "Completed"}</h2>
+      <button onClick={()=> setState(!state)}>{state ? "Complete" : "Undo"}</button>
       <ul>
         {items.map((item)=> { return <li key={item.id} style={{listStyleType:"none"}}> {item.name}</li>})}
       </ul>
