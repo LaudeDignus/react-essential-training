@@ -9,6 +9,7 @@ function Header({name, year}){
 }
 
 const itemLanguages = ["JavaScript", "Python", "Go"];
+const [language, framework] = ["JavaScript", "React"];
 
 const itemLanguagesObject = itemLanguages.map((item,i)=>{ return {id:i,name:item}})
 
@@ -28,8 +29,6 @@ function Main({items}){
 }
 
 function App() {
-  const language = "React";
-  const framework = "Vite";
   return (
     <>
       <Header name="Ahmed" year={new Date().getFullYear()} />
