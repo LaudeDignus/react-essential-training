@@ -2,9 +2,9 @@ import { useState } from "react";
 import "./App.css";
 import svgIcon from "./assets/react.svg";
 
-function Header({name, year}){
+function Header({name, year, state}){
   return (<header>
-    <h1>Welcome to my App</h1>
+    <h1>Welcome to my App {state ? "In Progress" : "Completed"}</h1>
     <p>Created by {name} in {year}</p>
   </header>);
 }
@@ -16,8 +16,7 @@ const itemLanguagesObject = itemLanguages.map((item,i)=>{ return {id:i,name:item
 
 console.log(itemLanguagesObject);
 
-function Main({items}){
-  const [state,setState] = useState(true);
+function Main({items,state,setState}){
   return (
     <main>
       <img src={svgIcon} alt="React Logo" height={90}/>
@@ -32,10 +31,11 @@ function Main({items}){
 }
 
 function App() {
+  const [state,setState] = useState(true);
   return (
     <>
-      <Header name="Ahmed" year={new Date().getFullYear()} />
-      <Main items={itemLanguagesObject} />
+      <Header name="Ahmed" year={new Date().getFullYear()} state={state} />
+      <Main items={itemLanguagesObject} state={state} setState={setState} />
     </>
   );
 }
