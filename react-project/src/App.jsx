@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import "./App.css";
 import svgIcon from "./assets/react.svg";
 
@@ -32,7 +32,10 @@ function Main({items,state,toggle}){
 
 function App() {
   // const [state,setState] = useState(true);
-  const [state,toggle]= useReducer((state)=>!state,true)
+  const [state,toggle]= useReducer((state)=>!state,true);
+  useEffect(()=>{
+    console.log(`State Changed: ${(state? "In Progress" : "Completed")}`);
+  },[state])
   return (
     <>
       <Header name="Ahmed" year={new Date().getFullYear()} state={state} />
