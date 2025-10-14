@@ -27,6 +27,9 @@ function Header (){
         <div>
           <Link href="/moutain">Mountain</Link>
         </div>
+        <div>
+          <Link href="/hotel">Hotel</Link>
+        </div>
       </nav>
     </header>
   )
